@@ -1,0 +1,20 @@
+<div th:fragment="sidebar" class="list-group list-group-flush h-100">
+    <a class="list-group-item list-group-item-action fw-bold" th:href="@{/}">Trang chủ</a>
+
+    <a href="#menuQuanLy" class="list-group-item list-group-item-action fw-bold" data-bs-toggle="collapse" aria-expanded="true">
+        Quản lý hệ thống ▾
+    </a>
+    <div class="collapse show" id="menuQuanLy">
+
+        <a href="#menuSinhVien" class="list-group-item list-group-item-action ps-4 bg-light" data-bs-toggle="collapse" aria-expanded="true">
+            Menu ▾
+        </a>
+        <div class="collapse show" id="menuSinhVien">
+            <a class="list-group-item list-group-item-action ps-5" th:href="@{/pages/list}">- Danh sách</a>
+            <a class="list-group-item list-group-item-action ps-5" th:href="@{/pages/create}">- Thêm mới</a>
+        </div>
+
+    </div>
+
+    <a class="list-group-item list-group-item-action fw-bold" th:href="@{/pages/bootstrap}">Giao diện Bootstrap</a>
+</div>

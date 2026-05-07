@@ -1,0 +1,23 @@
+<div th:fragment="delete" class="delete">
+    <div class="card shadow-sm border-danger">
+        <div class="card-header bg-danger text-white">
+            <h4 class="m-0">Xác nhận xóa</h4>
+        </div>
+        <div class="card-body text-center py-5">
+            <h5 class="card-title text-danger mb-3">Bạn có chắc chắn muốn xóa món này không?</h5>
+
+            <p class="card-text fs-5">
+                Mã món: <strong th:text="${monAn.maMon}">S001</strong> <br>
+                Tên món: <strong th:text="${monAn.tenMon}">Bạc xỉu</strong>
+            </p>
+            <p class="text-muted mb-4">Hành động này không thể hoàn tác!</p>
+
+            <form th:action="@{/pages/delete/{id}(id=${monAn.maMon})}" method="post">
+                <div class="d-flex justify-content-center gap-3">
+                    <a th:href="@{/pages/list}" class="btn btn-secondary px-4">Hủy bỏ, quay lại</a>
+                    <button type="submit" class="btn btn-danger px-4">Vâng, xóa lựa chọn này</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

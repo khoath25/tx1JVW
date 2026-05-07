@@ -1,0 +1,47 @@
+
+<div th:fragment="update" class="update">
+    <div class="card shadow-sm border-0">
+        <div class="card-header bg-primary text-white">
+            <h4 class="m-0">Cập nhật thông tin món ăn</h4>
+        </div>
+        <div class="card-body bg-light">
+            <form th:action="@{/pages/update}" th:object="${monAn}" method="post">
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label fw-bold">Mã món</label>
+                        <input type="text" class="form-control bg-secondary bg-opacity-10" th:field="*{maMon}" readonly>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label fw-bold">Tên món <span class="text-danger">*</span></label>
+                        <input type="text" class="form-control" th:field="*{tenMon}" required>
+                    </div>
+                </div>
+
+                <div class="mb-4">
+                    <label class="form-label fw-bold">Phân loại</label>
+                    <select class="form-select" th:field="*{phanLoai}">
+                        <option value="">-- Chọn loại --</option>
+                        <option value="IT01">Đồ uống</option>
+                        <option value="IT02">Bánh ngọt</option>
+                        <option value="IT03">Hoa quả</option>
+                    </select>
+                </div>
+
+                <div class="mb-4">
+                    <label class="form-label fw-bold">Trạng thái</label>
+                    <select class="form-select" th:field="*{trangThai}">
+                        <option value="Sẵn sàng">Sẵn sàng</option>
+                        <option value="Hết hàng">Hết hàng</option>
+                        <option value="Ngừng bán">Ngừng bán</option>
+                    </select>
+                </div>
+
+                <hr>
+                <div class="d-flex justify-content-end gap-2">
+                    <a th:href="@{/pages/list}" class="btn btn-secondary">Hủy bỏ</a>
+                    <button type="submit" class="btn btn-primary">🔄 Cập nhật thông tin</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
